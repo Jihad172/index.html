@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <title>কম্পিউটার বেসিক MCQ পরিক্ষা টেস্ট</title>
+  <style>
+    body { 
+      font-family: Arial, sans-serif; 
+      margin: 20px; 
+      line-height: 1.6; 
+      background:#f8f9fa;
+    }
+    h1 { 
+      text-align: center; 
+      color: darkblue; 
+      margin-bottom: 20px;
+    }
+    
+    /* এন্ট্রি ফর্ম ফ্রেম স্টাইল */
+    #entryFormContainer {
+      max-width: 500px;
+      margin: 40px auto;
+      padding: 30px;
+      border: 2px solid darkblue;
+      border-radius: 10px;
+      background: #fff;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      text-align: left;
+    }
+    .entry-input {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      box-sizing: border-box;
+    }
+
+    /* MCQ কুইজ স্টাইল */
+    #quizSection {
+        display: none;
+        max-width: 800px; 
+        margin: 20px auto; 
+    }
+    .question { 
+        margin-bottom: 15px; 
+        padding: 10px; 
+        border: 1px solid #ccc; 
+        border-radius: 8px; 
+        background:#fff; 
+    }
+    
+    /* বাটন স্টাইল */
+    button { 
+        margin-top: 15px; 
+        padding: 10px 20px; 
+        background: darkblue; 
+        color: #fff; 
+        border: none; 
+        border-radius: 5px; 
+        cursor: pointer; 
+        font-weight: bold;
+    }
+    button:hover { 
+        background: navy; 
+    }
+    
+    /* 🔥🔥🔥 এখানে পরিবর্তন করা হয়েছে: রেজাল্ট বক্স বড় করা হলো 🔥🔥🔥 */
+    #result { 
+        margin: 30px auto; /* মার্জিন বাড়ানো হলো */
+        font-weight: bold; 
+        font-size: 24px; /* প্রধান ফন্ট সাইজ বাড়ানো হলো */
+        text-align:center; 
+        padding: 40px; /* প্যাডিং যথেষ্ট বাড়ানো হলো */
+        background: #d4edda; 
+        color: #155724;
+        border-radius: 15px; /* বর্ডার রেডিয়াস আরও বাড়ানো হলো */
+        border: 2px solid #a3c3b0; /* বর্ডার সামান্য গাঢ় করা হলো */
+        max-width: 700px; /* রেজাল্ট বক্সের সর্বোচ্চ প্রস্থ বাড়ানো হলো */
+        box-shadow: 0 8px 16px rgba(0,0,0,0.2); /* শ্যাডো আরও স্পষ্ট করা হলো */
+        animation: fadeIn 1s ease-in-out; 
+    }
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    
+    label {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: bold;
+        text-align: left; 
+    }
+    
+    /* অভিনন্দন টেক্সটের ফন্ট সাইজ আরও বাড়ানো হলো */
+    .congrats-text {
+        font-size: 2em; /* আগের চেয়ে বড়: প্রায় ৩২ পিক্সেল */
+        color: #0f5132; 
+        margin-bottom: 20px;
+        line-height: 1.3;
+        font-weight: 900; /* আরও গাঢ় করা হলো */
+    }
+    /* স্কোর টেক্সটের ফন্ট সাইজ বাড়ানো হলো */
+    .score-text {
+        font-size: 1.5em;
+        color: #0a3622;
+        margin-bottom: 25px;
+    }
+    
+    /* নতুন স্কলারশিপ রেজাল্টের স্টাইল */
+    .scholarship-result {
+        margin-top: 30px; 
+        padding: 25px; 
+        border: 3px solid #0056b3; /* বর্ডার মোটা করা হলো */
+        background: #e6f0ff;
+        color: #0056b3;
+        border-radius: 12px; 
+        font-size: 1.3em; /* ফন্ট সাইজ বাড়ানো হলো */
+        box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+    }
+    .scholarship-result p:nth-child(2) {
+        font-size: 2.2em; /* স্কলারশিপ শতাংশের টেক্সট সবচেয়ে বড় করা হলো */
+        color: #003366;
+        margin: 15px 0;
+    }
+  </style>
+</head>
+<body>
+  <h1>💻 কম্পিউটার বেসিক MCQ পরিক্ষা টেস্ট (৩০ প্রশ্ন)</h1>
+
+  <div id="entryFormContainer">
+    <h2>MCQ টেস্ট পরিক্ষায় আপনাকে স্বাগতম!</h2>
+    <p>পরীক্ষা শুরু করার আগে আপনার তথ্য দিন।</p>
+    
+    <label for="userName">আপনার পুরো নাম:</label>
+    <input type="text" id="userName" class="entry-input" placeholder="আপনার নাম" required>
+    
+    <label for="userEmail">ইমেইল আইডি:</label>
+    <input type="email" id="userEmail" class="entry-input" placeholder="Gmail.com" required>
+    
+    <label for="userPhone">ফোন নাম্বার:</label>
+    <input type="tel" id="userPhone" class="entry-input" placeholder="+880 17********" required>
+    
+    <button type="button" onclick="startQuiz()">➡️ কুইজ শুরু করুন</button>
+    <div id="entryMessage" style="margin-top:15px; color:red; font-weight:bold;"></div>
+  </div>
+
+  <form id="quizSection">
+
+    <div class="question">
+      <p>১. বিশ্বের প্রথম কম্পিউটার কোনটি?</p>
+      <input type="radio" name="q1" value="ক"> UNIVAC<br>
+      <input type="radio" name="q1" value="খ"> ENIAC<br>
+      <input type="radio" name="q1" value="গ"> EDVAC<br>
+      <input type="radio" name="q1" value="ঘ"> EDSAC<br>
+    </div>
+
+    <div class="question">
+      <p>২. কম্পিউটারের আবিষ্কারক কে?</p>
+      <input type="radio" name="q2" value="ক"> চার্লস ব্যাবেজ<br>
+      <input type="radio" name="q2" value="খ"> জন ভন নিউম্যান<br>
+      <input type="radio" name="q2" value="গ"> এডা লাভলেস<br>
+      <input type="radio" name="q2" value="ঘ"> অ্যালান টুরিং<br>
+    </div>
+
+    <div class="question">
+      <p>৩. CPU এর পূর্ণরূপ কী?</p>
+      <input type="radio" name="q3" value="ক"> Central Processing Unit<br>
+      <input type="radio" name="q3" value="খ"> Central Program Unit<br>
+      <input type="radio" name="q3" value="গ"> Control Processing Unit<br>
+      <input type="radio" name="q3" value="ঘ"> Central Part Unit<br>
+    </div>
+
+    <div class="question">
+      <p>৪. RAM এর পূর্ণরূপ কী?</p>
+      <input type="radio" name="q4" value="ক"> Random Access Memory<br>
+      <input type="radio" name="q4" value="খ"> Read Access Memory<br>
+      <input type="radio" name="q4" value="গ"> Run Active Memory<br>
+      <input type="radio" name="q4" value="ঘ"> Ready Active Method<br>
+    </div>
+
+    <div class="question">
+      <p>৫. ROM এর পূর্ণরূপ কী?</p>
+      <input type="radio" name="q5" value="ক"> Read Only Memory<br>
+      <input type="radio" name="q5" value="খ"> Run On Memory<br>
+      <input type="radio" name="q5" value="গ"> Random On Memory<br>
+      <input type="radio" name="q5" value="ঘ"> Read Or Manage<br>
+    </div>
+
+    <div class="question">
+      <p>৬. মাইক্রোপ্রসেসরের জনক কে?</p>
+      <input type="radio" name="q6" value="ক"> টেড হফ<br>
+      <input type="radio" name="q6" value="খ"> বিল গেটস<br>
+      <input type="radio" name="q6" value="গ"> অ্যালান টুরিং<br>
+      <input type="radio" name="q6" value="ঘ"> চার্লস ব্যাবেজ<br>
+    </div>
+
+    <div class="question">
+      <p>৭. MS Word কোন ধরনের সফটওয়্যার?</p>
+      <input type="radio" name="q7" value="ক"> সিস্টেম সফটওয়্যার<br>
+      <input type="radio" name="q7" value="খ"> অ্যাপ্লিকেশন সফটওয়্যার<br>
+      <input type="radio" name="q7" value="গ"> ইউটিলিটি সফটওয়্যার<br>
+      <input type="radio" name="q7" value="ঘ"> অপারেটিং সফটওয়্যার<br>
+    </div>
+
+    <div class="question">
+      <p>৮. কম্পিউটারের মস্তিষ্ক কোনটি?</p>
+      <input type="radio" name="q8" value="ক"> মনিটর<br>
+      <input type="radio" name="q8" value="খ"> CPU<br>
+      <input type="radio" name="q8" value="গ"> মাদারবোর্ড<br>
+      <input type="radio" name="q8" value="ঘ"> কীবোর্ড<br>
+    </div>
+
+    <div class="question">
+      <p>৯. ইনপুট ডিভাইস কোনটি?</p>
+      <input type="radio" name="q9" value="ক"> প্রিন্টার<br>
+      <input type="radio" name="q9" value="খ"> মনিটর<br>
+      <input type="radio" name="q9" value="গ"> কীবোর্ড<br>
+      <input type="radio" name="q9" value="ঘ"> স্পিকার<br>
+    </div>
+
+    <div class="question">
+      <p>১০. আউটপুট ডিভাইস কোনটি?</p>
+      <input type="radio" name="q10" value="ক"> কীবোর্ড<br>
+      <input type="radio" name="q10" value="খ"> মাউস<br>
+      <input type="radio" name="q10" value="গ"> প্রিন্টার<br>
+      <input type="radio" name="q10" value="ঘ"> স্ক্যানার<br>
+    </div>
+
+    <div class="question">
+      <p>১১. ইন্টারনেট ব্যবহারের জন্য কোনটি দরকার?</p>
+      <input type="radio" name="q11" value="ক"> স্ক্যানার<br>
+      <input type="radio" name="q11" value="খ"> কীবোর্ড<br>
+      <input type="radio" name="q11" value="গ"> প্রিন্টার<br>
+      <input type="radio" name="q11" value="ঘ"> ব্রাউজার<br>
+    </div>
+
+    <div class="question">
+      <p>১২. অপারেটিং সিস্টেম কোনটি?</p>
+      <input type="radio" name="q12" value="ক"> MS Word<br>
+      <input type="radio" name="q12" value="খ"> Gmail<br>
+      <input type="radio" name="q12" value="গ"> Photoshop<br>
+      <input type="radio" name="q12" value="ঘ"> Windows<br>
+    </div>
+
+    <div class="question">
+      <p>১৩. গুগলের ব্রাউজারের নাম কী?</p>
+      <input type="radio" name="q13" value="ক"> Firefox<br>
+      <input type="radio" name="q13" value="খ"> Chrome<br>
+      <input type="radio" name="q13" value="গ"> Edge<br>
+      <input type="radio" name="q13" value="ঘ"> Opera<br>
+    </div>
+
+    <div class="question">
+      <p>১৪. LAN এর পূর্ণরূপ কী?</p>
+      <input type="radio" name="q14" value="ক"> Local Area Network<br>
+      <input type="radio" name="q14" value="খ"> Large Access Network<br>
+      <input type="radio" name="q14" value="গ"> Line Access Network<br>
+      <input type="radio" name="q14" value="ঘ"> Limited Area Network<br>
+    </div>
+
+    <div class="question">
+      <p>১৫. WAN এর পূর্ণরূপ কী?</p>
+      <input type="radio" name="q15" value="ক"> Wide Area Network<br>
+      <input type="radio" name="q15" value="খ"> Web Access Network<br>
+      <input type="radio" name="q15" value="গ"> World Area Network<br>
+      <input type="radio" name="q15" value="ঘ"> Wide Access Node<br>
+    </div>
+
+    <div class="question">
+      <p>১৬. Bluetooth কী কাজে ব্যবহার হয়?</p>
+      <input type="radio" name="q16" value="ক"> পাওয়ার বাড়াতে<br>
+      <input type="radio" name="q16" value="খ"> ফাইল ট্রান্সফার<br>
+      <input type="radio" name="q16" value="গ"> সফটওয়্যার ইন্সটল করতে<br>
+      <input type="radio" name="q16" value="ঘ"> ছবি এডিট করতে<br>
+    </div>
+
+    <div class="question">
+      <p>১৭. Google Drive এর কাজ কী?</p>
+      <input type="radio" name="q17" value="ক"> গান শোনা<br>
+      <input type="radio" name="q17" value="খ"> অনলাইন গেম খেলা<br>
+      <input type="radio" name="q17" value="গ"> ক্লাউডে ডাটা সংরক্ষণ<br>
+      <input type="radio" name="q17" value="ঘ"> সফটওয়্যার তৈরি<br>
+    </div>
+
+    <div class="question">
+      <p>১৮. প্রথম প্রোগ্রামার কে?</p>
+      <input type="radio" name="q18" value="ক"> এডা লাভলেস<br>
+      <input type="radio" name="q18" value="খ"> অ্যালান টুরিং<br>
+      <input type="radio" name="q18" value="গ"> বিল গেটস<br>
+      <input type="radio" name="q18" value="ঘ"> স্টিভ জবস<br>
+    </div>
+
+    <div class="question">
+      <p>১৯. ই-মেইল আবিষ্কারক কে?</p>
+      <input type="radio" name="q19" value="ক"> বিল গেটস<br>
+      <input type="radio" name="q19" value="খ"> রে টমলিনসন<br>
+      <input type="radio" name="q19" value="গ"> ল্যারি পেজ<br>
+      <input type="radio" name="q19" value="ঘ"> মার্ক জাকারবার্গ<br>
+    </div>
+
+    <div class="question">
+      <p>২০. WWW এর পূর্ণরূপ কী?</p>
+      <input type="radio" name="q20" value="ক"> Wide World Web<br>
+      <input type="radio" name="q20" value="খ"> World Wide Web<br>
+      <input type="radio" name="q20" value="গ"> Web Wide World<br>
+      <input type="radio" name="q20" value="ঘ"> Web Wide Way<br>
+    </div>
+
+    <div class="question">
+      <p>২১. কম্পিউটার ভাইরাস কী ধরনের?</p>
+      <input type="radio" name="q21" value="ক"> হার্ডওয়্যার<br>
+      <input type="radio" name="q21" value="খ"> সফটওয়্যার<br>
+      <input type="radio" name="q21" value="গ"> নেটওয়ার্ক<br>
+      <input type="radio" name="q21" value="ঘ"> ইনপুট ডিভাইস<br>
+    </div>
+
+    <div class="question">
+      <p>২২. কম্পিউটারকে বাংলায় কী বলে?</p>
+      <input type="radio" name="q22" value="ক"> গণকযন্ত্র<br>
+      <input type="radio" name="q22" value="খ"> হিসাব বই<br>
+      <input type="radio" name="q22" value="গ"> বিদ্যুৎ যন্ত্র<br>
+      <input type="radio" name="q22" value="ঘ"> প্রযুক্তি যন্ত্র<br>
+    </div>
+
+    <div class="question">
+      <p>২৩. ইন্টারনেট চালু হয় কোন সালে?</p>
+      <input type="radio" name="q23" value="ক"> 1971<br>
+      <input type="radio" name="q23" value="খ"> 1983<br>
+      <input type="radio" name="q23" value="গ"> 1991<br>
+      <input type="radio" name="q23" value="ঘ"> 1995<br>
+    </div>
+
+    <div class="question">
+      <p>২৪. কম্পিউটার কোন ভাষা বোঝে?</p>
+      <input type="radio" name="q24" value="ক"> ইংরেজি<br>
+      <input type="radio" name="q24" value="খ"> মেশিন ল্যাঙ্গুয়েজ<br>
+      <input type="radio" name="q24" value="গ"> অ্যাসেম্বলি<br>
+      <input type="radio" name="q24" value="ঘ"> উচ্চ স্তরের ভাষা<br>
+    </div>
+
+    <div class="question">
+      <p>২৫. প্রথম সার্চ ইঞ্জিন কোনটি?</p>
+      <input type="radio" name="q25" value="ক"> Yahoo<br>
+      <input type="radio" name="q25" value="খ"> Google<br>
+      <input type="radio" name="q25" value="গ"> Archie<br>
+      <input type="radio" name="q25" value="ঘ"> Bing<br>
+    </div>
+
+    <div class="question">
+      <p>২৬. DNS এর পূর্ণরূপ কী?</p>
+      <input type="radio" name="q26" value="ক"> Domain Name System<br>
+      <input type="radio" name="q26" value="খ"> Data Name System<br>
+      <input type="radio" name="q26" value="গ"> Digital Network System<br>
+      <input type="radio" name="q26" value="ঘ"> Domain Net Service<br>
+    </div>
+
+    <div class="question">
+      <p>২৭. কম্পিউটারে 1GB = কত MB?</p>
+      <input type="radio" name="q27" value="ক"> 1000 MB<br>
+      <input type="radio" name="q27" value="খ"> 1024 MB<br>
+      <input type="radio" name="q27" value="গ"> 2048 MB<br>
+      <input type="radio" name="q27" value="ঘ"> 512 MB<br>
+    </div>
+
+    <div class="question">
+      <p>২৮. IP এর পূর্ণরূপ কী?</p>
+      <input type="radio" name="q28" value="ক"> Internet Processing<br>
+      <input type="radio" name="q28" value="খ"> Internet Protocol<br>
+      <input type="radio" name="q28" value="গ"> Internal Protocol<br>
+      <input type="radio" name="q28" value="ঘ"> Integrated Process<br>
+    </div>
+
+    <div class="question">
+      <p>২৯. মাউস কে আবিষ্কার করেন?</p>
+      <input type="radio" name="q29" value="ক"> ডগলাস এঙ্গেলবার্ট<br>
+      <input type="radio" name="q29" value="খ"> চার্লস ব্যাবেজ<br>
+      <input type="radio" name="q29" value="গ"> টেড হফ<br>
+      <input type="radio" name="q29" value="ঘ"> অ্যালান টুরিং<br>
+    </div>
+
+    <div class="question">
+      <p>৩০. সবচেয়ে ছোট একক কোনটি?</p>
+      <input type="radio" name="q30" value="ক"> কিলোবাইট<br>
+      <input type="radio" name="q30" value="খ"> বিট<br>
+      <input type="radio" name="q30" value="গ"> বাইট<br>
+      <input type="radio" name="q30" value="ঘ"> মেগাবাইট<br>
+    </div>
+
+    <button type="button" onclick="submitQuiz()">✅ ফলাফল ও স্কলারশিপ দেখুন</button>
+  </form>
+
+  <div id="result"></div>
+
+  <script>
+    let userData = {}; // ব্যবহারকারীর তথ্য সেভ করার জন্য
+    const TOTAL_QUESTIONS = 30;
+
+    // কুইজের সঠিক উত্তরগুলো
+    const CORRECT_ANSWERS = {
+        q1: "খ", q2: "ক", q3: "ক", q4: "ক", q5: "ক", q6: "ক", q7: "খ", q8: "খ", q9: "গ", q10: "গ",
+        q11: "ঘ", q12: "ঘ", q13: "খ", q14: "ক", q15: "ক", q16: "খ", q17: "গ", q18: "ক", q19: "খ", q20: "খ",
+        q21: "খ", q22: "ক", q23: "খ", q24: "খ", q25: "গ", q26: "ক", q27: "খ", q28: "খ", q29: "ক", q30: "খ"
+    };
+
+    function startQuiz() {
+      const name = document.getElementById('userName').value.trim();
+      const email = document.getElementById('userEmail').value.trim();
+      const phone = document.getElementById('userPhone').value.trim();
+      const msgDiv = document.getElementById('entryMessage');
+
+      // ভ্যালিডেশন চেক
+      if (!name || name.length < 3) {
+          msgDiv.innerHTML = "❌ অনুগ্রহ করে সঠিক নাম লিখুন।";
+          return;
+      }
+      if (!email || !email.includes('@') || !email.includes('.') || email.length < 5) {
+          msgDiv.innerHTML = "❌ অনুগ্রহ করে একটি সঠিক ইমেইল আইডি দিন।";
+          return;
+      }
+      if (!phone || phone.length < 10 || isNaN(phone)) {
+          msgDiv.innerHTML = "❌ অনুগ্রহ করে সঠিক ফোন নাম্বার দিন।";
+          return;
+      }
+      
+      // ডেটা সেভ করা
+      userData = { name, email, phone };
+      
+      // এন্ট্রি ফর্ম হাইড করা এবং কুইজ সেকশন শো করা
+      document.getElementById('entryFormContainer').style.display = 'none';
+      document.getElementById('quizSection').style.display = 'block';
+      document.getElementById('result').innerHTML = ""; // রেজাল্ট এরিয়া ক্লিয়ার
+    }
+
+
+    function submitQuiz() {
+      const quizForm = document.getElementById('quizSection');
+      const resultDiv = document.getElementById('result');
+      let score = 0;
+      
+      // ১. স্কোর গণনা
+      for (let i = 1; i <= TOTAL_QUESTIONS; i++) {
+        const questionName = 'q' + i;
+        const selectedOption = quizForm.querySelector(`input[name="${questionName}"]:checked`);
+        
+        if (selectedOption && selectedOption.value === CORRECT_ANSWERS[questionName]) {
+          score++;
+        }
+      }
+
+      // ২. স্কলারশিপের শতাংশ নির্ধারণ
+      let scholarshipPercent = 0;
+      const percentage = (score / TOTAL_QUESTIONS) * 100;
+      
+      if (percentage >= 90) {
+        scholarshipPercent = 50; 
+      } else if (percentage >= 80) {
+        scholarshipPercent = 25; 
+      } else if (percentage >= 70) {
+        scholarshipPercent = 10; 
+      }
+      
+      // ৩. ফলাফল প্রদর্শন
+      resultDiv.style.color = '#155724';
+      resultDiv.style.background = '#d4edda'; 
+      
+      resultDiv.innerHTML = `
+        <p class="congrats-text">🎉 **অভিনন্দন, ${userData.name}! আপনার পরীক্ষা সফলভাবে শেষ হয়েছে।**</p>
+        <p class="score-text">🌟 **আপনার অর্জিত নম্বর:** **${score}** / ${TOTAL_QUESTIONS}</p>
+        <div class="scholarship-result">
+            <p style="font-size: 1.1em; font-weight: bold;">💰 **আপনার জন্য স্কলারশিপ ঘোষণা:**</p>
+            <p style="font-size: 1.6em; color: #0056b3; margin: 10px 0;">আপনি **${scholarshipPercent}%** স্কলারশিপ পেয়েছেন!</p>
+            <p style="font-size: 0.9em; margin-top: 10px;">(বিস্তারিত তথ্য ইমেইল ${userData.email} এ পাঠানো হবে।)</p>
+        </div>
+      `;
+      
+      // বাটন এবং ফর্ম ডিসেবল করা
+      quizForm.style.pointerEvents = 'none';
+      quizForm.querySelector('button').style.background = '#6c757d'; 
+      
+      // অটোমেটিক স্ক্রল
+      resultDiv.scrollIntoView({ behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
